@@ -50,14 +50,23 @@
       margin: 0 auto;
     }
 
+    .topbar {
+      background: #ffffff;
+      border-bottom: 3px solid #8f1a1a;
+    }
+
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+    }
+
     .logo {
       display: block;
-      height: 84px;
+      height: 68px;
       width: auto;
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 6px 12px;
-      margin-bottom: 20px;
     }
 
     .brand {
@@ -221,9 +230,14 @@
 
 <body>
 
+  <div class="topbar">
+    <div class="topbar-inner">
+      <img class="logo" src="logo.png" alt="ACG Fund – Advisors Charitable Gift Fund" />
+    </div>
+  </div>
+
   <header class="header">
     <div class="header-container">
-      <img class="logo" src="logo.png" alt="ACG Fund – Advisors Charitable Gift Fund" />
       <div class="brand">ACG FUND</div>
 
       <h1>Privacy Policy</h1>

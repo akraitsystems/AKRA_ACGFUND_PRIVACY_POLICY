@@ -6,157 +6,224 @@
 <title>Delete Account | DAF Accounting – ACG FUND</title>
 <meta name="description" content="Request deletion of your DAF Accounting account. ACG FUND, powered by AKRA Investment Services Inc.">
 <style>
-  :root { --ink:#14151a; --muted:#6b7280; --cream:#fffdf8; --line:#e6e2d9; --chip:#f5f1e8; --red:#b91c1c; --redbg:#fee9e9; --redline:#f5b5b5; --accent:#c2851c; --ok:#1b7f3b; }
+  :root { --navy:#0b1a2e; --navy2:#13263f; --ink:#111827; --muted:#6b7280; --line:#e5e7eb; --red:#8f1a1a; --red-d:#741414; --danger:#b91c1c; --redbg:#fdecec; --redline:#f5b5b5; --ok:#1b7f3b; --field:#e8effc; }
   * { box-sizing:border-box; }
+  html, body { height:100%; }
   body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
-
-  /* top nav */
-  nav { background:#111; color:#fff; border-bottom:1px solid #fff; }
-  nav .in { max-width:1100px; margin:0 auto; padding:0 24px; height:62px; display:flex; align-items:center; gap:34px; font-size:.9rem; }
-  nav .logo { font-weight:600; letter-spacing:.08em; font-size:.9rem; text-transform:uppercase; opacity:.9; }
-  nav .logoimg { height:44px; width:auto; background:#fff; border-radius:8px; padding:3px 8px; }
-  nav .in { gap:14px; }
-  nav a { color:#e5e7eb; text-decoration:none; }
-
-  /* hero */
-  .hero { background:radial-gradient(ellipse at 55% 40%, rgba(120,30,40,.35), transparent 55%), #0f1320; color:#fff; padding:46px 24px 120px; }
-  .hero .in { max-width:760px; margin:0 auto; }
-  .hero h1 { margin:0 0 10px; font-size:clamp(2rem,5vw,2.8rem); font-weight:800; letter-spacing:-.5px; }
-  .hero h1 em { font-style:normal; color:#f4d9d9; }
-  .hero p { margin:0; color:#b6bccb; max-width:560px; }
-
-  /* card */
-  .wrap { max-width:760px; margin:-84px auto 56px; padding:0 24px; }
-  .card { background:var(--cream); border:1px solid var(--line); border-radius:20px; padding:34px; box-shadow:0 20px 50px rgba(0,0,0,.12); }
   .hidden { display:none !important; }
 
-  .warn { display:flex; gap:14px; background:var(--redbg); border:1px solid var(--redline); border-radius:14px; padding:16px 18px; }
-  .warn svg { flex:none; margin-top:2px; }
-  .warn b { display:block; color:var(--red); }
-  .warn span { font-size:.9rem; color:#4b2a2a; }
+  .layout { min-height:100vh; display:grid; grid-template-columns:500px 1fr; }
 
-  .acct { display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--chip); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-top:18px; }
-  .acct small { font-size:.72rem; letter-spacing:.14em; color:var(--muted); font-weight:600; }
-  .acct strong { font-size:.95rem; word-break:break-all; text-align:right; }
+  /* ---------- left panel ---------- */
+  .side { background:var(--navy); color:#fff; padding:48px 56px; display:flex; flex-direction:column; }
+  .side .mid { margin:auto 0; padding:40px 0; }
+  .side .bar { width:40px; height:2px; background:#a32020; margin-bottom:26px; }
+  .side h1 { font-size:2rem; margin:0 0 14px; font-weight:700; letter-spacing:-.4px; }
+  .side p.lead { margin:0; color:#aeb8c8; font-size:.95rem; max-width:340px; }
+  .feats { margin:44px 0 0; padding:0 0 0 0; list-style:none; border-left:1px solid #26384f; }
+  .feats li { display:flex; gap:16px; padding:14px 0 14px 22px; }
+  .feats .ic { flex:none; width:36px; height:36px; border-radius:50%; background:var(--navy2); border:1px solid #26384f; display:flex; align-items:center; justify-content:center; color:#dbe3f0; }
+  .feats b { display:block; font-size:.92rem; font-weight:600; }
+  .feats span { font-size:.88rem; color:#98a4b8; }
+  .retain { margin:18px 0 0; font-size:.8rem; color:#8793a8; max-width:360px; }
+  .side .foot { border-top:1px solid #26384f; padding-top:22px; font-size:.82rem; color:#8793a8; }
+  .side .foot div + div { margin-top:4px; }
 
-  h2 { font-size:1.05rem; margin:28px 0 12px; }
-  .item { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
-  .ico { flex:none; width:36px; height:36px; border-radius:10px; background:#f8ecdc; color:var(--accent); display:flex; align-items:center; justify-content:center; }
-  .item b { display:block; font-size:.92rem; }
-  .item span { font-size:.82rem; color:var(--muted); }
+  /* ---------- right panel ---------- */
+  .main { display:flex; align-items:center; justify-content:center; padding:40px 32px; }
+  .box { width:100%; max-width:672px; }
+  .head { display:flex; align-items:center; gap:22px; padding-bottom:26px; border-bottom:1px solid var(--line); }
+  .head img { width:140px; height:auto; flex:none; padding-right:22px; border-right:1px solid var(--line); }
+  .head h2 { margin:0; font-size:1.2rem; font-weight:600; }
+  .head p { margin:2px 0 0; font-size:.92rem; color:var(--muted); }
 
-  hr { border:0; border-top:1px solid var(--line); margin:26px 0 20px; }
-  label { display:block; font-size:.88rem; }
-  .check { display:flex; gap:10px; align-items:center; cursor:pointer; }
-  .check input { width:18px; height:18px; accent-color:var(--red); }
-  .fld { margin-top:18px; }
-  .fld label { color:#444; margin-bottom:8px; }
-  .fld label code { color:var(--red); font-weight:800; font-family:inherit; }
+  .panel { border:1px solid var(--line); border-radius:12px; padding:24px; margin-top:26px; }
+  label.lbl { display:block; font-size:.9rem; font-weight:500; margin:0 0 8px; }
+  label.lbl i { color:var(--danger); font-style:normal; margin-left:6px; }
+  .fld + .fld { margin-top:18px; }
   input[type=text], input[type=email], input[type=password], textarea, select {
-    width:100%; padding:13px 14px; font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:12px;
+    width:100%; padding:11px 14px; font:inherit; color:var(--ink); background:var(--field); border:1px solid transparent; border-radius:8px;
   }
   textarea { min-height:84px; resize:vertical; }
-  input:focus, textarea:focus, select:focus { outline:2px solid #e8a0a0; outline-offset:1px; }
+  input:focus, textarea:focus, select:focus { outline:2px solid #b66; outline-offset:1px; background:#fff; border-color:#d9c4c4; }
+  .pw { position:relative; }
+  .pw input { padding-right:44px; }
+  .pw button { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:0; padding:6px; cursor:pointer; color:#4b5563; display:flex; }
 
-  .actions { display:flex; justify-content:flex-end; gap:12px; margin-top:24px; flex-wrap:wrap; }
-  button { font:inherit; font-weight:600; border-radius:12px; padding:12px 22px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
-  .btn-cancel { background:#fff; color:var(--ink); border:1px solid var(--line); }
-  .btn-del { background:var(--red); color:#fff; border:1px solid var(--red); }
-  .btn-primary { background:#111; color:#fff; border:1px solid #111; width:100%; justify-content:center; margin-top:20px; }
-  button:disabled { opacity:.5; cursor:not-allowed; }
+  .actions { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:20px; padding-top:20px; border-top:1px solid var(--line); flex-wrap:wrap; }
+  .actions small { color:var(--muted); font-size:.78rem; }
+  .actions small i { color:var(--danger); font-style:normal; }
+  .btns { display:flex; gap:12px; margin-left:auto; }
+  button.btn { font:inherit; font-weight:600; font-size:.92rem; border-radius:8px; padding:11px 28px; cursor:pointer; border:1px solid var(--red); background:var(--red); color:#fff; display:inline-flex; align-items:center; gap:8px; }
+  button.btn:hover:not(:disabled) { background:var(--red-d); }
+  button.btn.ghost { background:#fff; color:var(--ink); border-color:var(--line); }
+  button.btn:disabled { opacity:.5; cursor:not-allowed; }
 
-  .msg { padding:12px 14px; border-radius:12px; font-size:.9rem; margin-top:16px; display:none; }
-  .msg.err { display:block; background:var(--redbg); color:var(--red); }
+  .warn { display:flex; gap:12px; background:var(--redbg); border:1px solid var(--redline); border-radius:10px; padding:14px 16px; }
+  .warn svg { flex:none; margin-top:2px; }
+  .warn b { display:block; color:var(--danger); font-size:.95rem; }
+  .warn span { font-size:.86rem; color:#4b2a2a; }
+  .acct { display:flex; justify-content:space-between; align-items:center; gap:12px; background:#f5f3ee; border:1px solid var(--line); border-radius:10px; padding:11px 14px; margin-top:14px; }
+  .acct small { font-size:.7rem; letter-spacing:.14em; color:var(--muted); font-weight:600; }
+  .acct strong { font-size:.9rem; word-break:break-all; text-align:right; }
+  h3 { font-size:.98rem; margin:22px 0 10px; }
+  .item { display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; }
+  .item .ico { flex:none; width:32px; height:32px; border-radius:8px; background:#f8ecdc; color:#c2851c; display:flex; align-items:center; justify-content:center; }
+  .item b { display:block; font-size:.88rem; font-weight:600; }
+  .item span { font-size:.8rem; color:var(--muted); }
+  .note { font-size:.78rem; color:var(--muted); margin:2px 0 0; }
+  .check { display:flex; gap:10px; align-items:center; cursor:pointer; font-size:.9rem; margin-top:4px; }
+  .check input { width:17px; height:17px; accent-color:var(--red); }
+  code { color:var(--danger); font-weight:800; font-family:inherit; }
+
+  .msg { padding:11px 14px; border-radius:8px; font-size:.88rem; margin-top:14px; display:none; }
+  .msg.err { display:block; background:var(--redbg); color:var(--danger); }
   .msg.ok { display:block; background:#e7f6ec; color:var(--ok); }
+  .done { text-align:center; padding:18px 0 8px; }
+  .done .tick { width:54px; height:54px; border-radius:50%; background:#e7f6ec; color:var(--ok); display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; }
+  .done h3 { margin:0 0 6px; font-size:1.1rem; }
+  .done p { margin:0; color:var(--muted); font-size:.92rem; }
 
-  .done { text-align:center; padding:20px 0; }
-  .done .tick { width:56px; height:56px; border-radius:50%; background:#e7f6ec; color:var(--ok); display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; }
-  footer { text-align:center; color:var(--muted); font-size:.82rem; padding:0 24px 40px; }
-  @media (max-width:560px) { .card { padding:22px 18px; } nav .in { gap:18px; } .acct { flex-direction:column; align-items:flex-start; } .acct strong { text-align:left; } }
+  @media (max-width:900px) {
+    .layout { grid-template-columns:1fr; }
+    .side { padding:28px 24px; }
+    .side .mid { padding:24px 0 8px; margin:0; }
+    .feats, .side .foot, .retain { display:none; }
+    .feats.show-mobile, #sideConfirm .retain { display:block; }
+    #sideConfirm .feats { margin-top:22px; }
+    .main { padding:28px 18px 40px; }
+    .head { flex-direction:column; align-items:flex-start; gap:14px; }
+    .head img { border-right:0; padding-right:0; width:120px; }
+    .panel { padding:18px; }
+  }
 </style>
 </head>
 <body>
+<div class="layout">
 
-<nav><div class="in">
-  <img src="../logo.png" alt="ACG Fund – Advisors Charitable Gift Fund" class="logoimg"><span class="logo">ACG FUND</span>
-</div></nav>
+  <!-- ============ LEFT PANEL ============ -->
+  <aside class="side">
+    <div class="mid" id="sideSignin">
+      <div class="bar"></div>
+      <h1>Delete your account</h1>
+      <p class="lead">Sign in to your ACGFund account to verify your identity and request permanent deletion of your account.</p>
 
-<section class="hero"><div class="in">
-  <h1>Delete your <em>account</em></h1>
-  <p id="heroText">Sign in to verify your identity before requesting permanent deletion of your account.</p>
-</div></section>
-
-<div class="wrap"><div class="card">
-
-  <!-- STEP 1: sign in -->
-  <form id="loginForm" novalidate>
-    <div class="warn">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-      <div><b>Verify it's you</b><span>Sign in with the same email and password you use in the DAF Accounting app to continue.</span></div>
+      <ul class="feats">
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div><b>Verify your identity</b><span>Sign in with your ACGFund credentials</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+          <div><b>Review &amp; confirm</b><span>See what will be deleted before you submit</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div><b>We follow up</b><span>Our team processes your request and contacts you</span></div></li>
+      </ul>
     </div>
-    <div class="fld"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div>
-    <div class="fld"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
-    <button type="submit" class="btn-primary" id="loginBtn">Continue</button>
-    <div class="msg" id="loginMsg" role="alert"></div>
-  </form>
-
-  <!-- STEP 2: confirm -->
-  <form id="deleteForm" class="hidden" novalidate>
-    <div class="warn">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
-      <div><b>This action is permanent</b><span>Deleting your account cannot be undone. Once confirmed, your request is sent to our team to remove your data, and you will be signed out.</span></div>
+    <div class="mid hidden" id="sideConfirm">
+      <div class="bar"></div>
+      <h1>What will be deleted</h1>
+      <p class="lead">Review what is removed with your account before you confirm your request.</p>
+      <ul class="feats show-mobile">
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+          <div><b>Profile &amp; account</b><span>Your profile, login credentials and personal details are permanently removed.</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+          <div><b>Fund access &amp; participants</b><span>Your access to linked participants and fund dashboards will be closed.</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+          <div><b>Grant recommendations &amp; activity</b><span>Saved recommendations, requests and activity tied to your login will be lost.</span></div></li>
+        <li><div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+          <div><b>Alerts &amp; preferences</b><span>Your notifications and saved preferences cannot be recovered.</span></div></li>
+      </ul>
+      <p class="retain">Some fund, grant and transaction records may be retained where required by financial, tax and audit regulations.</p>
     </div>
-
-    <div class="acct"><small>ACCOUNT</small><strong id="acctEmail"></strong></div>
-
-    <div class="fld hidden" id="participantRow">
-      <label for="participant">Participant</label>
-      <select id="participant"></select>
+    <div class="foot">
+      <div>1-877-221-6099</div>
+      <div>acgfund@akrais.com</div>
     </div>
+  </aside>
 
-    <h2>What will be deleted</h2>
-    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-      <div><b>Profile &amp; account</b><span>Your profile, login credentials, and personal details are permanently removed.</span></div></div>
-    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
-      <div><b>Fund access &amp; participants</b><span>Your access to linked participants and fund dashboards will be closed.</span></div></div>
-    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
-      <div><b>Grant recommendations &amp; activity</b><span>Saved recommendations, requests, and activity tied to your login will be lost.</span></div></div>
-    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
-      <div><b>Alerts &amp; preferences</b><span>Your notifications and saved preferences cannot be recovered.</span></div></div>
-    <p style="font-size:.8rem;color:var(--muted);margin:4px 0 0">Some fund, grant and transaction records may be retained where required by financial, tax and audit regulations.</p>
+  <!-- ============ RIGHT PANEL ============ -->
+  <main class="main"><div class="box">
 
-    <div class="fld">
-      <label for="comment">Reason for leaving <span style="color:var(--muted)">(required)</span></label>
-      <textarea id="comment" maxlength="1000" placeholder="Tell us why you'd like to delete this account."></textarea>
+    <div class="head">
+      <img src="../logo.png" alt="ACG Fund – Advisors Charitable Gift Fund">
+      <div>
+        <h2 id="pageTitle">Sign In</h2>
+        <p id="heroText">Verify your identity to request deletion of your ACGFund account</p>
+      </div>
     </div>
 
-    <hr>
-    <label class="check"><input type="checkbox" id="ack"> <span>I understand this action is permanent and cannot be undone.</span></label>
-    <div class="fld">
-      <label for="confirm">Type <code>DELETE</code> to confirm</label>
-      <input id="confirm" type="text" placeholder="DELETE" autocomplete="off" autocapitalize="characters">
+    <!-- STEP 1: sign in -->
+    <form id="loginForm" novalidate>
+      <div class="panel">
+        <div class="fld">
+          <label class="lbl" for="email">Email Address <i>*</i></label>
+          <input id="email" type="email" autocomplete="username">
+        </div>
+        <div class="fld">
+          <label class="lbl" for="password">Password <i>*</i></label>
+          <div class="pw">
+            <input id="password" type="password" autocomplete="current-password">
+            <button type="button" id="togglePw" aria-label="Show password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="msg" id="loginMsg" role="alert"></div>
+      </div>
+      <div class="actions">
+        <small>Fields marked with <i>*</i> are required.</small>
+        <div class="btns"><button type="submit" class="btn" id="loginBtn">Sign in</button></div>
+      </div>
+    </form>
+
+    <!-- STEP 2: confirm -->
+    <form id="deleteForm" class="hidden" novalidate>
+      <div class="panel">
+        <div class="warn">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <div><b>This action is permanent</b><span>Deleting your account cannot be undone. Once confirmed, your request is sent to our team to remove your data and you will be signed out.</span></div>
+        </div>
+
+        <div class="acct"><small>ACCOUNT</small><strong id="acctEmail"></strong></div>
+
+        <div class="fld hidden" id="participantRow" style="margin-top:16px">
+          <label class="lbl" for="participant">Participant</label>
+          <select id="participant"></select>
+        </div>
+
+        <div class="fld" style="margin-top:18px">
+          <label class="lbl" for="comment">Reason for leaving <i>*</i></label>
+          <textarea id="comment" maxlength="1000" placeholder="Tell us why you'd like to delete this account."></textarea>
+        </div>
+
+        <div class="fld">
+          <label class="check"><input type="checkbox" id="ack"> <span>I understand this action is permanent and cannot be undone.</span></label>
+        </div>
+        <div class="fld">
+          <label class="lbl" for="confirm">Type <code>DELETE</code> to confirm</label>
+          <input id="confirm" type="text" placeholder="DELETE" autocomplete="off" autocapitalize="characters">
+        </div>
+        <div class="msg" id="deleteMsg" role="alert"></div>
+      </div>
+      <div class="actions">
+        <small>Fields marked with <i>*</i> are required.</small>
+        <div class="btns">
+          <button type="button" class="btn ghost" id="cancelBtn">← Cancel</button>
+          <button type="submit" class="btn" id="submitBtn" disabled>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+            <span id="submitLabel">Delete Account</span>
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- STEP 3: done -->
+    <div id="done" class="panel done hidden">
+      <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+      <h3>Request submitted</h3>
+      <p>Your delete account request has been sent. Our team will follow up with you shortly. You have been signed out.</p>
     </div>
 
-    <div class="actions">
-      <button type="button" class="btn-cancel" id="cancelBtn">← Cancel</button>
-      <button type="submit" class="btn-del" id="submitBtn" disabled>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
-        <span id="submitLabel">Delete Account</span>
-      </button>
-    </div>
-    <div class="msg" id="deleteMsg" role="alert"></div>
-  </form>
-
-  <!-- STEP 3: done -->
-  <div id="done" class="done hidden">
-    <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
-    <h2 style="margin:0 0 6px">Request submitted</h2>
-    <p style="color:var(--muted);margin:0">Your delete account request has been sent. Our team will follow up with you shortly. You have been signed out.</p>
-  </div>
-
-</div></div>
-
-<footer>ACG FUND &middot; Powered by AKRA Investment Services Inc.<br>1500 District Ave, Burlington, MA 01803 &middot; <a href="mailto:acgfund@akrais.com" style="color:inherit">acgfund@akrais.com</a> &middot; 1-877-221-6099<br>&copy; <span id="yr"></span> ACG FUND. All rights reserved. </footer>
+  </div></main>
+</div>
 
 <script>
 (function () {
@@ -166,10 +233,11 @@
 
   var state = { token: null, userId: null, participants: [] };
   var $ = function (id) { return document.getElementById(id); };
-  $("yr").textContent = new Date().getFullYear();
+  var SIGNIN_SUB = "Verify your identity to request deletion of your ACGFund account";
 
   function show(el, text, kind) { el.textContent = text; el.className = "msg " + kind; }
   function clear(el) { el.textContent = ""; el.className = "msg"; }
+  function setHead(title, sub) { $("pageTitle").textContent = title; $("heroText").textContent = sub; }
 
   async function post(path, body, token) {
     var headers = { "Content-Type": "application/json" };
@@ -208,6 +276,16 @@
     $(id).addEventListener("input", refreshButton);
     $(id).addEventListener("change", refreshButton);
   });
+
+  $("togglePw").addEventListener("click", function () {
+    var pw = $("password");
+    pw.type = pw.type === "password" ? "text" : "password";
+  });
+
+  function setSide(confirm) {
+    $("sideSignin").classList.toggle("hidden", confirm);
+    $("sideConfirm").classList.toggle("hidden", !confirm);
+  }
 
   function reset() {
     state = { token: null, userId: null, participants: [] };
@@ -252,17 +330,18 @@
       $("participantRow").classList.toggle("hidden", state.participants.length <= 1);
 
       var name = [auth.FirstName, auth.LastName].filter(Boolean).join(" ");
-      $("heroText").textContent = (name ? "Hi " + name + ", we're" : "We're") +
-        " sorry to see you go. Please review the details below before permanently deleting your account.";
+      setHead("Delete your account",
+        (name ? "Hi " + name + ", we're" : "We're") + " sorry to see you go. Please review the details below.");
       $("acctEmail").textContent = auth.Email || email;
 
       $("loginForm").classList.add("hidden");
       $("deleteForm").classList.remove("hidden");
+      setSide(true);
       $("password").value = "";
     } catch (err) {
       show(msg, err.message || "Unable to sign in right now.", "err");
     } finally {
-      btn.disabled = false; btn.textContent = "Continue";
+      btn.disabled = false; btn.textContent = "Sign in";
     }
   });
 
@@ -290,9 +369,10 @@
         throw new Error(result.processMessage || "Unable to submit your request right now.");
       }
       reset();
+      setSide(false);
       $("deleteForm").classList.add("hidden");
       $("done").classList.remove("hidden");
-      $("heroText").textContent = "Your request has been received.";
+      setHead("Request received", "Thank you. Your request has been submitted.");
     } catch (err) {
       show(msg, err.message || "Unable to submit your request right now.", "err");
       $("submitLabel").textContent = "Delete Account";
@@ -302,9 +382,10 @@
 
   $("cancelBtn").addEventListener("click", function () {
     reset();
+    setSide(false);
     $("deleteForm").classList.add("hidden");
     $("loginForm").classList.remove("hidden");
-    $("heroText").textContent = "Sign in to verify your identity before requesting permanent deletion of your account.";
+    setHead("Sign In", SIGNIN_SUB);
   });
 })();
 </script>
