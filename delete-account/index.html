@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete Account | DAF Accounting in USA – ACG FUND</title>
+<meta name="description" content="Request deletion of your DAF Accounting in USA account. ACG FUND, powered by AKRA Investment Services Inc.">
+<style>
+  :root { --ink:#14151a; --muted:#6b7280; --cream:#fffdf8; --line:#e6e2d9; --chip:#f5f1e8; --red:#b91c1c; --redbg:#fee9e9; --redline:#f5b5b5; --accent:#c2851c; --ok:#1b7f3b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; color:var(--ink); background:#fff; line-height:1.5; }
+
+  /* top nav */
+  nav { background:#111; color:#fff; border-bottom:1px solid #fff; }
+  nav .in { max-width:1100px; margin:0 auto; padding:0 24px; height:62px; display:flex; align-items:center; gap:34px; font-size:.9rem; }
+  nav .logo { font-weight:600; letter-spacing:.08em; font-size:.9rem; text-transform:uppercase; opacity:.9; }
+  nav .logoimg { height:44px; width:auto; background:#fff; border-radius:8px; padding:3px 8px; }
+  nav .in { gap:14px; }
+  nav a { color:#e5e7eb; text-decoration:none; }
+
+  /* hero */
+  .hero { background:radial-gradient(ellipse at 55% 40%, rgba(120,30,40,.35), transparent 55%), #0f1320; color:#fff; padding:46px 24px 120px; }
+  .hero .in { max-width:760px; margin:0 auto; }
+  .hero h1 { margin:0 0 10px; font-size:clamp(2rem,5vw,2.8rem); font-weight:800; letter-spacing:-.5px; }
+  .hero h1 em { font-style:normal; color:#f4d9d9; }
+  .hero p { margin:0; color:#b6bccb; max-width:560px; }
+
+  /* card */
+  .wrap { max-width:760px; margin:-84px auto 56px; padding:0 24px; }
+  .card { background:var(--cream); border:1px solid var(--line); border-radius:20px; padding:34px; box-shadow:0 20px 50px rgba(0,0,0,.12); }
+  .hidden { display:none !important; }
+
+  .warn { display:flex; gap:14px; background:var(--redbg); border:1px solid var(--redline); border-radius:14px; padding:16px 18px; }
+  .warn svg { flex:none; margin-top:2px; }
+  .warn b { display:block; color:var(--red); }
+  .warn span { font-size:.9rem; color:#4b2a2a; }
+
+  .acct { display:flex; justify-content:space-between; align-items:center; gap:12px; background:var(--chip); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-top:18px; }
+  .acct small { font-size:.72rem; letter-spacing:.14em; color:var(--muted); font-weight:600; }
+  .acct strong { font-size:.95rem; word-break:break-all; text-align:right; }
+
+  h2 { font-size:1.05rem; margin:28px 0 12px; }
+  .item { display:flex; gap:14px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 14px; margin-bottom:12px; }
+  .ico { flex:none; width:36px; height:36px; border-radius:10px; background:#f8ecdc; color:var(--accent); display:flex; align-items:center; justify-content:center; }
+  .item b { display:block; font-size:.92rem; }
+  .item span { font-size:.82rem; color:var(--muted); }
+
+  hr { border:0; border-top:1px solid var(--line); margin:26px 0 20px; }
+  label { display:block; font-size:.88rem; }
+  .check { display:flex; gap:10px; align-items:center; cursor:pointer; }
+  .check input { width:18px; height:18px; accent-color:var(--red); }
+  .fld { margin-top:18px; }
+  .fld label { color:#444; margin-bottom:8px; }
+  .fld label code { color:var(--red); font-weight:800; font-family:inherit; }
+  input[type=text], input[type=email], input[type=password], textarea, select {
+    width:100%; padding:13px 14px; font:inherit; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:12px;
+  }
+  textarea { min-height:84px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:2px solid #e8a0a0; outline-offset:1px; }
+
+  .actions { display:flex; justify-content:flex-end; gap:12px; margin-top:24px; flex-wrap:wrap; }
+  button { font:inherit; font-weight:600; border-radius:12px; padding:12px 22px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; }
+  .btn-cancel { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .btn-del { background:var(--red); color:#fff; border:1px solid var(--red); }
+  .btn-primary { background:#111; color:#fff; border:1px solid #111; width:100%; justify-content:center; margin-top:20px; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+
+  .msg { padding:12px 14px; border-radius:12px; font-size:.9rem; margin-top:16px; display:none; }
+  .msg.err { display:block; background:var(--redbg); color:var(--red); }
+  .msg.ok { display:block; background:#e7f6ec; color:var(--ok); }
+
+  .done { text-align:center; padding:20px 0; }
+  .done .tick { width:56px; height:56px; border-radius:50%; background:#e7f6ec; color:var(--ok); display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; }
+  footer { text-align:center; color:var(--muted); font-size:.82rem; padding:0 24px 40px; }
+  @media (max-width:560px) { .card { padding:22px 18px; } nav .in { gap:18px; } .acct { flex-direction:column; align-items:flex-start; } .acct strong { text-align:left; } }
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <img src="../logo.png" alt="ACG Fund – Advisors Charitable Gift Fund" class="logoimg"><span class="logo">ACG FUND</span>
+</div></nav>
+
+<section class="hero"><div class="in">
+  <h1>Delete your <em>account</em></h1>
+  <p id="heroText">Sign in to verify your identity before requesting permanent deletion of your account.</p>
+</div></section>
+
+<div class="wrap"><div class="card">
+
+  <!-- STEP 1: sign in -->
+  <form id="loginForm" novalidate>
+    <div class="warn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <div><b>Verify it's you</b><span>Sign in with the same email and password you use in the DAF Accounting in USA app to continue.</span></div>
+    </div>
+    <div class="fld"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div>
+    <div class="fld"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"></div>
+    <button type="submit" class="btn-primary" id="loginBtn">Continue</button>
+    <div class="msg" id="loginMsg" role="alert"></div>
+  </form>
+
+  <!-- STEP 2: confirm -->
+  <form id="deleteForm" class="hidden" novalidate>
+    <div class="warn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+      <div><b>This action is permanent</b><span>Deleting your account cannot be undone. Once confirmed, your request is sent to our team to remove your data, and you will be signed out.</span></div>
+    </div>
+
+    <div class="acct"><small>ACCOUNT</small><strong id="acctEmail"></strong></div>
+
+    <div class="fld hidden" id="participantRow">
+      <label for="participant">Participant</label>
+      <select id="participant"></select>
+    </div>
+
+    <h2>What will be deleted</h2>
+    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+      <div><b>Profile &amp; account</b><span>Your profile, login credentials, and personal details are permanently removed.</span></div></div>
+    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></div>
+      <div><b>Fund access &amp; participants</b><span>Your access to linked participants and fund dashboards will be closed.</span></div></div>
+    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div>
+      <div><b>Grant recommendations &amp; activity</b><span>Saved recommendations, requests, and activity tied to your login will be lost.</span></div></div>
+    <div class="item"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div>
+      <div><b>Alerts &amp; preferences</b><span>Your notifications and saved preferences cannot be recovered.</span></div></div>
+    <p style="font-size:.8rem;color:var(--muted);margin:4px 0 0">Some fund, grant and transaction records may be retained where required by financial, tax and audit regulations.</p>
+
+    <div class="fld">
+      <label for="comment">Reason for leaving <span style="color:var(--muted)">(required)</span></label>
+      <textarea id="comment" maxlength="1000" placeholder="Tell us why you'd like to delete this account."></textarea>
+    </div>
+
+    <hr>
+    <label class="check"><input type="checkbox" id="ack"> <span>I understand this action is permanent and cannot be undone.</span></label>
+    <div class="fld">
+      <label for="confirm">Type <code>DELETE</code> to confirm</label>
+      <input id="confirm" type="text" placeholder="DELETE" autocomplete="off" autocapitalize="characters">
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-cancel" id="cancelBtn">← Cancel</button>
+      <button type="submit" class="btn-del" id="submitBtn" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg>
+        <span id="submitLabel">Delete Account</span>
+      </button>
+    </div>
+    <div class="msg" id="deleteMsg" role="alert"></div>
+  </form>
+
+  <!-- STEP 3: done -->
+  <div id="done" class="done hidden">
+    <div class="tick"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h2 style="margin:0 0 6px">Request submitted</h2>
+    <p style="color:var(--muted);margin:0">Your delete account request has been sent. Our team will follow up with you shortly. You have been signed out.</p>
+  </div>
+
+</div></div>
+
+<footer>ACG FUND &middot; Powered by AKRA Investment Services Inc.<br>1500 District Ave, Burlington, MA 01803 &middot; <a href="mailto:acgfund@akrais.com" style="color:inherit">acgfund@akrais.com</a> &middot; 1-877-221-6099<br>&copy; <span id="yr"></span> ACG FUND. All rights reserved. </footer>
+
+<script>
+(function () {
+  // Same API host the mobile app uses (src/services/api.js -> BASE_URL).
+  // Change to the production host before publishing.
+  var BASE_URL = "https://api-acgfund-dev.azurewebsites.net/v1";
+
+  var state = { token: null, userId: null, participants: [] };
+  var $ = function (id) { return document.getElementById(id); };
+  $("yr").textContent = new Date().getFullYear();
+
+  function show(el, text, kind) { el.textContent = text; el.className = "msg " + kind; }
+  function clear(el) { el.textContent = ""; el.className = "msg"; }
+
+  async function post(path, body, token) {
+    var headers = { "Content-Type": "application/json" };
+    if (token) headers.Authorization = "Bearer " + token;
+    var res;
+    try {
+      res = await fetch(BASE_URL + path, { method: "POST", headers: headers, body: JSON.stringify(body) });
+    } catch (netErr) {
+      // fetch only throws on network failure or when the browser blocks the call (CORS).
+      console.error("API call failed:", BASE_URL + path, netErr);
+      throw new Error("Could not reach the server (network or CORS blocked). Open the browser console (F12) for details.");
+    }
+    var data = null;
+    try { data = await res.json(); } catch (e) {}
+    if (!res.ok) {
+      console.error("API error", res.status, data);
+      var m = (data && (data.processMessage || data.message || data.Message)) || "Request failed (" + res.status + ").";
+      throw new Error(res.status === 401 ? "Invalid email or password." : m);
+    }
+    return data;
+  }
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  // "YYYY-MM-DD HH:MM:SS" — format the API expects for RequestDate.
+  function nowTimestamp(d) {
+    d = d || new Date();
+    return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " +
+           pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds());
+  }
+
+  // Enable the delete button only when checkbox ticked, DELETE typed and reason given.
+  function refreshButton() {
+    $("submitBtn").disabled = !($("ack").checked && $("confirm").value.trim() === "DELETE" && $("comment").value.trim());
+  }
+  ["ack", "confirm", "comment"].forEach(function (id) {
+    $(id).addEventListener("input", refreshButton);
+    $(id).addEventListener("change", refreshButton);
+  });
+
+  function reset() {
+    state = { token: null, userId: null, participants: [] };
+    $("ack").checked = false; $("confirm").value = ""; $("comment").value = "";
+    $("password").value = "";
+    clear($("deleteMsg")); clear($("loginMsg"));
+    $("submitLabel").textContent = "Delete Account";
+    refreshButton();
+  }
+
+  // ---- Step 1: POST /auth/token, then load participants ----
+  $("loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var email = $("email").value.trim(), password = $("password").value;
+    var msg = $("loginMsg"), btn = $("loginBtn");
+    clear(msg);
+    if (!email || !password) return show(msg, "Please enter your email and password.", "err");
+
+    btn.disabled = true; btn.textContent = "Signing in…";
+    try {
+      var auth = await post("/auth/token", { Email: email, Password: password });
+      if (!auth || !auth.BearerToken) throw new Error("Sign-in failed. Please try again.");
+      state.token = auth.BearerToken;
+      state.userId = auth.UserId;
+
+      // GetDashboardUserParticipantDetails -> [{ ParticipantID, ParticipantNumber, ParticipantName }]
+      var list = await post("/data/search", {
+        RequestParamType: "GetDashboardUserParticipantDetails",
+        Filters: { UserID: state.userId }
+      }, state.token);
+      state.participants = Array.isArray(list) ? list : [];
+      if (!state.participants.length) throw new Error("No participant is linked to this account.");
+
+      var sel = $("participant");
+      sel.innerHTML = "";
+      state.participants.forEach(function (p) {
+        var o = document.createElement("option");
+        o.value = p.ParticipantID;
+        o.textContent = (p.ParticipantName || "Participant") + (p.ParticipantNumber ? " (" + p.ParticipantNumber + ")" : "");
+        sel.appendChild(o);
+      });
+      $("participantRow").classList.toggle("hidden", state.participants.length <= 1);
+
+      var name = [auth.FirstName, auth.LastName].filter(Boolean).join(" ");
+      $("heroText").textContent = (name ? "Hi " + name + ", we're" : "We're") +
+        " sorry to see you go. Please review the details below before permanently deleting your account.";
+      $("acctEmail").textContent = auth.Email || email;
+
+      $("loginForm").classList.add("hidden");
+      $("deleteForm").classList.remove("hidden");
+      $("password").value = "";
+    } catch (err) {
+      show(msg, err.message || "Unable to sign in right now.", "err");
+    } finally {
+      btn.disabled = false; btn.textContent = "Continue";
+    }
+  });
+
+  // ---- Step 2: POST /data/add  AddDeleteRequest ----
+  $("deleteForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var msg = $("deleteMsg"), btn = $("submitBtn");
+    clear(msg);
+    if (btn.disabled) return;
+
+    var participantId = Number($("participant").value || state.participants[0].ParticipantID);
+    btn.disabled = true; $("submitLabel").textContent = "Submitting…";
+    try {
+      var result = await post("/data/add", {
+        RequestParamType: "AddDeleteRequest",
+        Data: {
+          ParticipantID: participantId,   // INT
+          UserID: state.userId,           // string
+          RequestDate: nowTimestamp(),    // "YYYY-MM-DD HH:MM:SS"
+          Comment: $("comment").value.trim()
+        }
+      }, state.token);
+
+      if (result && Number(result.ProcessCode) !== 0) {
+        throw new Error(result.processMessage || "Unable to submit your request right now.");
+      }
+      reset();
+      $("deleteForm").classList.add("hidden");
+      $("done").classList.remove("hidden");
+      $("heroText").textContent = "Your request has been received.";
+    } catch (err) {
+      show(msg, err.message || "Unable to submit your request right now.", "err");
+      $("submitLabel").textContent = "Delete Account";
+      refreshButton();
+    }
+  });
+
+  $("cancelBtn").addEventListener("click", function () {
+    reset();
+    $("deleteForm").classList.add("hidden");
+    $("loginForm").classList.remove("hidden");
+    $("heroText").textContent = "Sign in to verify your identity before requesting permanent deletion of your account.";
+  });
+})();
+</script>
+</body>
+</html>
